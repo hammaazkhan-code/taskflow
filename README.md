@@ -125,6 +125,23 @@ All task endpoints and `GET /api/auth/me` need `Authorization: Bearer <token>`. 
 
 Task values: `status` is `todo`, `in-progress`, or `done`; `priority` is `low`, `medium`, or `high`. The list sort values are `newest`, `oldest`, `dueDate`, and `priority`.
 
+## Advanced features
+
+This version adds ten advanced task-management capabilities:
+
+1. Pin important tasks to the top.
+2. Add comma-separated tags and filterable categories.
+3. Estimate effort in minutes.
+4. Create recurring task metadata (daily, weekly, or monthly).
+5. Add interactive checklist items and completion progress.
+6. Archive completed or unwanted tasks and restore the active view.
+7. Detect overdue tasks and surface high-priority work.
+8. Select multiple tasks for bulk status, pin, or archive actions.
+9. Export the current task view to CSV.
+10. Switch between light and dark themes.
+
+Advanced statistics also show completed-tasks-today, overdue work, high-priority work, and common categories.
+
 ## Test and build
 
 ```powershell

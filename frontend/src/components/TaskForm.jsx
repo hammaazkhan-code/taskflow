@@ -6,28 +6,52 @@ const blankTask = {
   status: "todo",
   priority: "medium",
   category: "",
-  dueDate: ""
+  dueDate: "",
+  tags: "",
+  estimatedMinutes: "",
+  pinned: false,
+  archived: false,
+  recurrence: "none",
+  checklist: []
 };
 
 function getInitialValues(task) {
   if (!task) return blankTask;
   return {
+    ...blankTask,
     title: task.title || "",
     description: task.description || "",
     status: task.status || "todo",
     priority: task.priority || "medium",
     category: task.category || "",
-    dueDate: task.dueDate ? task.dueDate.slice(0, 10) : ""
+    dueDate: task.dueDate ? task.dueDate.slice(0, 10) : "",
+    tags: (task.tags || []).join(", "),
+    estimatedMinutes: task.estimatedMinutes || "",
+    pinned: Boolean(task.pinned),
+    archived: Boolean(task.archived),
+    recurrence: task.recurrence || "none",
+    checklist: task.checklist || []
   };
 }
 
 export default function TaskForm({ task, onSave, onCancel }) {
   const [values, setValues] = useState(() => getInitialValues(task));
+  const [checkItem, setCheckItem] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
   function update(event) {
-    setValues((current) => ({ ...current, [event.target.name]: event.target.value }));
+    const { name, type, checked, value } = event.target;
+    setValues((current) => ({ ...current, [name]: type === "checkbox" ? checked : value }));
+  }
+  function addCheckItem() {
+    const text = checkItem.trim();
+    if (!text) return;
+    setValues((current) => ({ ...current, checklist: [...current.checklist, { text, done: false }] }));
+    setCheckItem("");
+  }
+  function toggleCheck(index) {
+    setValues((current) => ({ ...current, checklist: current.checklist.map((item, itemIndex) => itemIndex === index ? { ...item, done: !item.done } : item) }));
   }
 
   async function submit(event) {
@@ -38,6 +62,8 @@ export default function TaskForm({ task, onSave, onCancel }) {
       await onSave({
         ...values,
         category: values.category.trim() || "General",
+        tags: values.tags.split(",").map((tag) => tag.trim()).filter(Boolean).slice(0, 8),
+        estimatedMinutes: Number(values.estimatedMinutes) || 0,
         dueDate: values.dueDate ? new Date(`${values.dueDate}T00:00:00.000Z`).toISOString() : null
       });
     } catch (requestError) {
@@ -55,7 +81,7 @@ export default function TaskForm({ task, onSave, onCancel }) {
             <p className="eyebrow">{task ? "MAKE AN UPDATE" : "MAKE A PLAN"}</p>
             <h2 id="task-form-title">{task ? "Edit task" : "Add a task"}</h2>
           </div>
-          <button className="icon-button" onClick={onCancel} aria-label="Close form">x</button>
+          <button className="icon-button" onClick={onCancel} aria-label="Close form">×</button>
         </div>
         {error && <p className="notice error-notice" role="alert">{error}</p>}
         <form className="form-stack" onSubmit={submit}>
@@ -94,6 +120,47 @@ export default function TaskForm({ task, onSave, onCancel }) {
               Due date <span className="optional-label">Optional</span>
               <input name="dueDate" type="date" value={values.dueDate} onChange={update} />
             </label>
+          </div>
+          <div className="form-row">
+            <label>
+              Tags <span className="optional-label">Comma separated</span>
+              <input name="tags" value={values.tags} onChange={update} placeholder="work, urgent" />
+            </label>
+            <label>
+              Estimated minutes
+              <input name="estimatedMinutes" type="number" min="0" max="10080" value={values.estimatedMinutes} onChange={update} />
+            </label>
+          </div>
+          <div className="form-row">
+            <label>
+              Repeat
+              <select name="recurrence" value={values.recurrence} onChange={update}>
+                <option value="none">Does not repeat</option>
+                <option value="daily">Daily</option>
+                <option value="weekly">Weekly</option>
+                <option value="monthly">Monthly</option>
+              </select>
+            </label>
+            <div className="toggle-row">
+              <label>
+                <input name="pinned" type="checkbox" checked={values.pinned} onChange={update} /> Pin task
+              </label>
+              <label>
+                <input name="archived" type="checkbox" checked={values.archived} onChange={update} /> Archived
+              </label>
+            </div>
+          </div>
+          <div className="checklist-editor">
+            <div className="checklist-add">
+              <input value={checkItem} onChange={(event) => setCheckItem(event.target.value)} placeholder="Add a checklist item" />
+              <button type="button" className="button button-quiet" onClick={addCheckItem}>Add</button>
+            </div>
+            {values.checklist.map((item, index) => (
+              <label className="checklist-item" key={item._id || index}>
+                <input type="checkbox" checked={item.done} onChange={() => toggleCheck(index)} />
+                <span>{item.text}</span>
+              </label>
+            ))}
           </div>
           <div className="modal-actions">
             <button type="button" className="button button-quiet" onClick={onCancel} disabled={busy}>Cancel</button>

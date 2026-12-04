@@ -1,4 +1,5 @@
 const mongoose = require("mongoose");
+const dns = require("node:dns");
 
 async function connectDB() {
   const mongoUri = process.env.MONGO_URI;
@@ -7,6 +8,7 @@ async function connectDB() {
   }
 
   try {
+    dns.setServers(["8.8.8.8"]);
     await mongoose.connect(mongoUri);
     console.log("Connected to MongoDB");
   } catch (error) {

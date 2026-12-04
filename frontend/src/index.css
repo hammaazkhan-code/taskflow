@@ -130,3 +130,56 @@ h1, h2, h3 { font-family: Manrope, sans-serif; letter-spacing: -.035em; }
   .user-greeting { display: none; } .auth-card { padding: 29px 23px; }
   .form-row { grid-template-columns: 1fr; } .task-modal { padding: 20px; }
 }
+
+/* Advanced TaskFlow controls */
+:root[data-theme="dark"] { --muted: #9daaa3; --line: #29372f; --shadow: 0 12px 35px rgba(0,0,0,.22); color: #e7eee9; background: #111814; }
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] .topbar,
+:root[data-theme="dark"] .panel,
+:root[data-theme="dark"] .auth-card,
+:root[data-theme="dark"] .task-modal,
+:root[data-theme="dark"] .button-quiet,
+:root[data-theme="dark"] .status-control select,
+:root[data-theme="dark"] .form-stack input,
+:root[data-theme="dark"] .form-stack textarea,
+:root[data-theme="dark"] .form-stack select { background: #1a241f; }
+:root[data-theme="dark"] .topbar { border-bottom-color: var(--line); }
+:root[data-theme="dark"] .filter-bar select,
+:root[data-theme="dark"] .filter-bar input { background: #202c26; color: #dce6df; }
+:root[data-theme="dark"] .search-field input { background: #202c26; }
+:root[data-theme="dark"] .task-card,
+:root[data-theme="dark"] .stat-card { color: #e7eee9; }
+:root[data-theme="dark"] .auth-page { background: radial-gradient(ellipse at 50% 4%, #1d3026 0, #111814 53%); }
+.welcome-actions, .heading-actions { display: flex; align-items: center; gap: 9px; }
+.theme-button { flex: 0 0 34px; width: 34px; background: #fff; }
+.insights-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: -32px 0 38px; }
+.insight-card { display: flex; justify-content: space-between; align-items: center; min-height: 66px; padding: 13px 18px; border: 1px solid var(--line); border-radius: 12px; color: #66766e; background: transparent; text-align: left; }
+.insight-card:hover { border-color: #91af9d; }
+.insight-card strong { color: var(--green); font-family: Manrope, sans-serif; font-size: 24px; }
+.archive-toggle { min-height: 39px; padding: 0 11px; border: 1px solid var(--line); border-radius: 8px; color: #67766f; background: transparent; white-space: nowrap; }
+.archive-toggle.active { color: #fff; background: var(--green); }
+.bulk-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; padding: 9px 12px; }
+.bulk-bar strong { margin-right: auto; font-size: 13px; }
+.bulk-bar button { min-height: 32px; border: 0; border-radius: 7px; color: #55665e; background: #edf3ef; }
+.task-selected { border-color: #78a58e; box-shadow: 0 0 0 2px rgba(42,113,85,.09); }
+.task-selection { display: flex; align-items: center; gap: 8px; }
+.task-selection input, .checklist-item input, .toggle-row input { accent-color: var(--green); }
+.pin-button { border: 0; color: #bbc4be; background: transparent; font-size: 12px; }
+.pin-button.pinned { color: #c2913e; transform: rotate(180deg); }
+.task-category-row { display: flex; justify-content: space-between; margin-top: 13px; }
+.recurrence-label { color: #809087; font-size: 10px; }
+.tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin: -2px 0 10px; }
+.tag-chip { padding: 3px 7px; border-radius: 10px; color: #668073; background: #eef4f0; font-size: 9px; }
+.progress-row { display: flex; align-items: center; gap: 8px; margin: 2px 0 11px; }
+.progress-track { flex: 1; height: 5px; overflow: hidden; border-radius: 8px; background: #edf1ed; }
+.progress-track span { display: block; height: 100%; border-radius: 8px; background: #62a17e; }
+.progress-row small { color: #839087; }
+.task-dates { display: flex; flex-wrap: wrap; gap: 7px; }
+.overdue { color: #b4534b; font-weight: 700; }
+.toggle-row { display: flex; align-items: center; gap: 14px; min-height: 42px; }
+.toggle-row label { display: flex !important; grid-template-columns: none; align-items: center; gap: 6px; }
+.checklist-editor { display: grid; gap: 7px; }
+.checklist-add { display: flex; gap: 8px; }
+.checklist-add input { flex: 1; }
+.checklist-item { display: flex !important; grid-template-columns: none !important; flex-direction: row; align-items: center; gap: 8px !important; font-weight: 400 !important; }
+.checklist-item input { width: 16px; min-height: 16px; }

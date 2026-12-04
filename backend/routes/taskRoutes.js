@@ -6,6 +6,7 @@ const {
   createTask,
   updateTask,
   deleteTask,
+  bulkUpdate,
   getStats
 } = require("../controllers/taskController");
 const requireAuth = require("../middleware/authMiddleware");
@@ -14,7 +15,6 @@ const validate = require("../middleware/validate");
 const router = express.Router();
 const statuses = ["todo", "in-progress", "done"];
 const priorities = ["low", "medium", "high"];
-const editableFields = ["title", "description", "status", "priority", "category", "dueDate"];
 
 function taskRules(optional) {
   return [
@@ -32,7 +32,13 @@ function taskRules(optional) {
     body("dueDate")
       .optional({ nullable: true })
       .isISO8601()
-      .withMessage("Due date must be a valid date.")
+      .withMessage("Due date must be a valid date."),
+    body("tags").optional().isArray({ max: 8 }),
+    body("estimatedMinutes").optional().isInt({ min: 0, max: 10080 }),
+    body("pinned").optional().isBoolean(),
+    body("archived").optional().isBoolean(),
+    body("checklist").optional().isArray({ max: 30 }),
+    body("recurrence").optional().isIn(["none", "daily", "weekly", "monthly"])
   ];
 }
 
@@ -42,12 +48,25 @@ router.get(
   [
     query("status").optional().isIn(statuses).withMessage("Choose a valid task status."),
     query("priority").optional().isIn(priorities).withMessage("Choose a valid priority."),
-    query("sort").optional().isIn(["newest", "oldest", "dueDate", "priority"]).withMessage("Choose a valid sort order."),
+    query("sort").optional().isIn(["newest", "oldest", "dueDate", "priority", "pinned"]).withMessage("Choose a valid sort order."),
+    query("archived").optional().isIn(["true", "false"]),
     validate
   ],
   listTasks
 );
 router.get("/stats", getStats);
+router.post(
+  "/bulk",
+  [
+    body("ids").isArray({ min: 1 }).withMessage("Select at least one task."),
+    body("status").optional().isIn(statuses).withMessage("Choose a valid task status."),
+    body("priority").optional().isIn(priorities).withMessage("Choose a valid priority."),
+    body("pinned").optional().isBoolean(),
+    body("archived").optional().isBoolean(),
+    validate
+  ],
+  bulkUpdate
+);
 router.post("/", [...taskRules(false), validate], createTask);
 router.get("/:id", getTask);
 router.put("/:id", [...taskRules(true), validate], updateTask);
